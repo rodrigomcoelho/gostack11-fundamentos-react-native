@@ -2,8 +2,7 @@
 
 import React from 'react';
 
-import { mocked } from 'ts-jest/utils';
-import { render, fireEvent, act, wait } from '@testing-library/react-native';
+import { render, fireEvent, act, waitFor } from '@testing-library/react-native';
 import AxiosMock from 'axios-mock-adapter';
 import api from '../../services/api';
 
@@ -52,7 +51,7 @@ describe('Dashboard', () => {
 
     const { getByText, getByTestId } = render(<Dashboard />);
 
-    await wait(() => expect(getByText('Cadeira Rivatti')).toBeTruthy(), {
+    await waitFor(() => expect(getByText('Cadeira Rivatti')).toBeTruthy(), {
       timeout: 200,
     });
 
@@ -64,7 +63,7 @@ describe('Dashboard', () => {
   });
 
   it('should be able to add item to cart', async () => {
-    const useCartMocked = mocked(useCart);
+    const useCartMocked = jest.mocked(useCart);
 
     const addToCart = jest.fn();
 
@@ -96,7 +95,7 @@ describe('Dashboard', () => {
 
     const { getByText, getByTestId } = render(<Dashboard />);
 
-    await wait(() => expect(getByText('Cadeira Rivatti')).toBeTruthy(), {
+    await waitFor(() => expect(getByText('Cadeira Rivatti')).toBeTruthy(), {
       timeout: 200,
     });
 

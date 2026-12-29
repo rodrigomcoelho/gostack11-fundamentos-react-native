@@ -1,14 +1,13 @@
 /* eslint-disable import/first */
 
 import React from 'react';
-import { mocked } from 'ts-jest/utils';
 import { View, Text, TouchableOpacity } from 'react-native';
 
 import {
   render,
   fireEvent,
   act,
-  wait,
+  waitFor,
   cleanup,
 } from '@testing-library/react-native';
 
@@ -72,7 +71,7 @@ const TestComponent: React.FC = () => {
   );
 };
 
-const mockedAsyncStorage = mocked(AsyncStorage);
+const mockedAsyncStorage = jest.mocked(AsyncStorage);
 
 describe('Cart Context', () => {
   afterEach(() => {
@@ -160,7 +159,7 @@ describe('Cart Context', () => {
       </CartProvider>,
     );
 
-    await wait(() => expect(getByText('Test product')).toBeTruthy());
+    await waitFor(() => expect(getByText('Test product')).toBeTruthy());
 
     expect(getByText('Test product')).toBeTruthy();
   });

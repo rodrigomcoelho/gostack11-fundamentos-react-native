@@ -2,7 +2,6 @@
 
 import React from 'react';
 
-import { mocked } from 'ts-jest/utils';
 import { render, fireEvent, act } from '@testing-library/react-native';
 
 jest.mock('../../hooks/cart.tsx', () => ({
@@ -21,7 +20,7 @@ jest.mock('../../utils/formatValue.ts', () => ({
 import Cart from '../../pages/Cart';
 import { useCart } from '../../hooks/cart';
 
-const useCartMocked = mocked(useCart);
+const useCartMocked = jest.mocked(useCart);
 
 useCartMocked.mockReturnValue({
   addToCart: jest.fn(),

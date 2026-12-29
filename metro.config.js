@@ -6,6 +6,10 @@
  */
 
 module.exports = {
+  // axios 1.x ships .cjs entry points, which this Metro version does not resolve by default
+  resolver: {
+    sourceExts: ['js', 'jsx', 'json', 'ts', 'tsx', 'cjs'],
+  },
   transformer: {
     getTransformOptions: async () => ({
       transform: {

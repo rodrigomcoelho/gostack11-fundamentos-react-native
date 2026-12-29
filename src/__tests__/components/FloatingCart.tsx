@@ -2,7 +2,6 @@
 
 import React from 'react';
 
-import { mocked } from 'ts-jest/utils';
 import { render, fireEvent, act } from '@testing-library/react-native';
 import { useNavigation } from '@react-navigation/native';
 
@@ -32,7 +31,7 @@ jest.mock('../../utils/formatValue.ts', () => ({
 import FloatingCart from '../../components/FloatingCart';
 import { useCart } from '../../hooks/cart';
 
-const useCartMocked = mocked(useCart);
+const useCartMocked = jest.mocked(useCart);
 
 useCartMocked.mockReturnValue({
   addToCart: jest.fn(),
@@ -58,7 +57,7 @@ useCartMocked.mockReturnValue({
   decrement: jest.fn(),
 });
 
-const useNavigationMocked = mocked(useNavigation);
+const useNavigationMocked = jest.mocked(useNavigation);
 
 const navigate = jest.fn();
 
